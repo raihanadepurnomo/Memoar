@@ -402,11 +402,11 @@ include 'function.php';
                 </div>
               </div>
               <div class="swiper-buttons text-center mt-5">
-                <button class="swiper-prev testimonial-arrow-prev me-2">
+                <button class="swiper-prev testimonial-arrow-prev me-2" aria-label="Previous testimonial">
                   <svg width="41" height="41"><use xlink:href="#arrow-left"></use></svg>
                 </button>
                 <span>|</span>
-                <button class="swiper-next testimonial-arrow-next ms-2">
+                <button class="swiper-next testimonial-arrow-next ms-2" aria-label="Next testimonial">
                   <svg width="41" height="41"><use xlink:href="#arrow-right"></use></svg>
                 </button>
               </div>
@@ -420,7 +420,7 @@ include 'function.php';
       <div class="container">
         <div class="video-section d-flex align-items-center justify-content-center" style="background: url(images/video-image.jpg) no-repeat; background-size: cover; height: 60vh;">
           <div class="video-player text-center">
-            <a type="button" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/p7J5dEriGDA?si=y0brG5O829PY0sqs" data-bs-target="#myModal" class="play-btn bg-light rounded-circle p-4">
+            <a type="button" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/p7J5dEriGDA?si=y0brG5O829PY0sqs" data-bs-target="#myModal" class="play-btn bg-light rounded-circle p-4" aria-label="Play video">
               <svg width="60" height="60"><use xlink:href="#play"></use></svg>
             </a>
           </div>
@@ -433,10 +433,10 @@ include 'function.php';
           <h4 class="display-4">Latest Drops</h4>
           <div class="btn-right d-flex flex-wrap align-items-center">
             <div class="swiper-buttons">
-              <button class="swiper-prev product-carousel-prev me-1">
+              <button class="swiper-prev product-carousel-prev me-1" aria-label="Previous products">
                 <svg width="41" height="41"><use xlink:href="#angle-left"></use></svg>
               </button>
-              <button class="swiper-next product-carousel-next">
+              <button class="swiper-next product-carousel-next" aria-label="Next products">
                 <svg width="41" height="41"><use xlink:href="#angle-right"></use></svg>
               </button>
             </div>

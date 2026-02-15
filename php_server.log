@@ -1,0 +1,19 @@
+[Sun Feb 15 07:39:47 2026] PHP 8.3.6 Development Server (http://localhost:8000) started
+[Sun Feb 15 07:40:34 2026] [::1]:34692 Accepted
+[Sun Feb 15 07:40:34 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/koneksi.php:6
+Stack trace:
+#0 /app/koneksi.php(6): mysqli_connect()
+#1 /app/header.php(2): include('...')
+#2 /app/function.php(2): include('...')
+#3 /app/index.php(2): include('...')
+#4 {main}
+  thrown in /app/koneksi.php on line 6
+[Sun Feb 15 07:40:34 2026] [::1]:34692 [500]: GET /index.php - Uncaught mysqli_sql_exception: No such file or directory in /app/koneksi.php:6
+Stack trace:
+#0 /app/koneksi.php(6): mysqli_connect()
+#1 /app/header.php(2): include('...')
+#2 /app/function.php(2): include('...')
+#3 /app/index.php(2): include('...')
+#4 {main}
+  thrown in /app/koneksi.php on line 6
+[Sun Feb 15 07:40:34 2026] [::1]:34692 Closing
