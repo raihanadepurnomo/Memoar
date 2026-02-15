@@ -51,7 +51,7 @@
                   <div class="social-links">
                     <ul class="d-flex list-unstyled">
                       <li>
-                        <a href="https://www.instagram.com/memoar.ofc/ " target="_blank" class="social-link">
+                        <a href="https://www.instagram.com/memoar.ofc/ " target="_blank" class="social-link" aria-label="Follow us on Instagram">
                           <svg class="instagram">
                             <use xlink:href="#instagram">
                           </svg>
