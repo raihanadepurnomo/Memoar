@@ -181,12 +181,23 @@ include 'function.php';
         cursor: pointer;
         transition: all 0.3s ease;
         text-align: left;
+        width: 100%;
+        font-family: inherit;
+        text-transform: none;
+        letter-spacing: normal;
+        appearance: none;
     }
 
     .scent-quiz-answer-option:hover {
         background: var(--gray-color-400);
         transform: translateY(-2px);
         box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .scent-quiz-answer-option:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--primary-color);
+        border-color: var(--primary-color);
     }
 
     .scent-quiz-answer-option.selected {
@@ -199,6 +210,7 @@ include 'function.php';
         font-weight: 500;
         font-size: 16px;
         margin: 0;
+        display: block;
     }
 
     .scent-quiz-navigation {
@@ -486,8 +498,8 @@ include 'function.php';
                         <span id="question-counter" class="scent-quiz-progress-text">1 / 8</span>
                     </div>
 
-                    <div id="question-container">
-                        <h4 id="question-text" class="scent-quiz-question-title mb-4"></h4>
+                    <div id="question-container" aria-live="polite">
+                        <h4 id="question-text" class="scent-quiz-question-title mb-4" tabindex="-1"></h4>
                         <div id="answers-container" class="scent-quiz-answers-grid">
                             <!-- Answers will be populated here -->
                         </div>
@@ -916,12 +928,16 @@ include 'function.php';
         
         answersContainer.innerHTML = '';
         question.answers.forEach((answer, index) => {
-            const answerDiv = document.createElement('div');
+            const answerDiv = document.createElement('button');
+            answerDiv.type = 'button';
             answerDiv.className = 'scent-quiz-answer-option';
-            answerDiv.innerHTML = `<p class="scent-quiz-answer-text">${answer.text}</p>`;
+            answerDiv.innerHTML = `<span class="scent-quiz-answer-text">${answer.text}</span>`;
             
             if (selectedAnswers[currentQuestion] === index) {
                 answerDiv.classList.add('selected');
+                answerDiv.setAttribute('aria-pressed', 'true');
+            } else {
+                answerDiv.setAttribute('aria-pressed', 'false');
             }
             
             answerDiv.addEventListener('click', () => selectAnswer(index));
@@ -930,6 +946,7 @@ include 'function.php';
         
         updateProgress();
         updateNavigation();
+        document.getElementById('question-text').focus();
     }
 
     function selectAnswer(answerIndex) {
@@ -937,7 +954,9 @@ include 'function.php';
         
         // Update visual selection
         document.querySelectorAll('.scent-quiz-answer-option').forEach((option, index) => {
-            option.classList.toggle('selected', index === answerIndex);
+            const isSelected = index === answerIndex;
+            option.classList.toggle('selected', isSelected);
+            option.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
         });
         
         // Show next button
