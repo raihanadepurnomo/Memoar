@@ -181,6 +181,18 @@ include 'function.php';
         cursor: pointer;
         transition: all 0.3s ease;
         text-align: left;
+        width: 100%;
+        font-family: inherit;
+        color: inherit;
+        text-transform: none;
+        letter-spacing: normal;
+        display: block;
+    }
+
+    .scent-quiz-answer-option:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+        background: var(--gray-color-400);
     }
 
     .scent-quiz-answer-option:hover {
@@ -916,16 +928,17 @@ include 'function.php';
         
         answersContainer.innerHTML = '';
         question.answers.forEach((answer, index) => {
-            const answerDiv = document.createElement('div');
-            answerDiv.className = 'scent-quiz-answer-option';
-            answerDiv.innerHTML = `<p class="scent-quiz-answer-text">${answer.text}</p>`;
+            const answerButton = document.createElement('button');
+            answerButton.className = 'scent-quiz-answer-option';
+            answerButton.type = 'button';
+            answerButton.innerHTML = `<span class="scent-quiz-answer-text">${answer.text}</span>`;
             
             if (selectedAnswers[currentQuestion] === index) {
-                answerDiv.classList.add('selected');
+                answerButton.classList.add('selected');
             }
             
-            answerDiv.addEventListener('click', () => selectAnswer(index));
-            answersContainer.appendChild(answerDiv);
+            answerButton.addEventListener('click', () => selectAnswer(index));
+            answersContainer.appendChild(answerButton);
         });
         
         updateProgress();
